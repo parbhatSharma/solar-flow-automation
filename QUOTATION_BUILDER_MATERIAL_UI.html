@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarFlow Quotation Builder - Modern Material Design</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2e7d32;
+      --primary-dark: #1b5e20;
+      --primary-light: #4caf50;
+      --accent: #1976d2;
+      --surface: #ffffff;
+      --surface-alt: #f5f5f5;
+      --border: #e0e0e0;
+      --text-primary: #212121;
+      --text-secondary: #757575;
+      --text-tertiary: #bdbdbd;
+      --error: #d32f2f;
+      --success: #388e3c;
+      --shadow-1: 0 2px 4px rgba(0,0,0,0.08);
+      --shadow-2: 0 4px 12px rgba(0,0,0,0.12);
+      --shadow-3: 0 8px 24px rgba(0,0,0,0.16);
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--surface-alt);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 48px 24px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-2);
+    }
+
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .stepper {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: white;
+      border-radius: 24px;
+      border: 2px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+    }
+
+    .step.active {
+      border-color: var(--primary);
+      background: rgba(46, 125, 50, 0.08);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .step.completed {
+      background: var(--success);
+      color: white;
+      border-color: var(--success);
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-1);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .card-title-number {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .card-description {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      background: var(--surface);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .size-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      padding: 8px 16px;
+      border: 2px solid var(--border);
+      background: white;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      color: var(--text-secondary);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .customer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .customer-option {
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-left: 4px solid transparent;
+    }
+
+    .customer-option:hover {
+      background: white;
+      border-left-color: var(--primary);
+      box-shadow: var(--shadow-1);
+    }
+
+    .customer-option.selected {
+      background: rgba(46, 125, 50, 0.08);
+      border-left-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .customer-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .customer-info {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .selected-customer {
+      background: linear-gradient(135deg, rgba(46, 125, 50, 0.08) 0%, rgba(76, 175, 80, 0.04) 100%);
+      border: 1px solid var(--primary);
+      border-radius: 4px;
+      padding: 16px;
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .customer-avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .customer-details {
+      flex: 1;
+    }
+
+    .customer-details-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .customer-details-info {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .assessment-box {
+      background: linear-gradient(135deg, rgba(46, 125, 50, 0.08) 0%, rgba(76, 175, 80, 0.04) 100%);
+      border: 1px solid var(--primary);
+      border-radius: 4px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .assessment-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .assessment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .assessment-item {
+      background: white;
+      padding: 12px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .assessment-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .assessment-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      justify-content: space-between;
+    }
+
+    .button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      font-family: 'Roboto', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      flex: 1;
+      justify-content: center;
+      box-shadow: var(--shadow-2);
+    }
+
+    .button-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-3);
+    }
+
+    .button-secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      flex: 1;
+      justify-content: center;
+    }
+
+    .button-secondary:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .info-box {
+      background: rgba(25, 118, 210, 0.08);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 2px;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .bom-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+
+    .bom-table th {
+      background: var(--surface-alt);
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .bom-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bom-table tr:hover {
+      background: var(--surface-alt);
+    }
+
+    .summary-section {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 4px;
+      margin-top: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .summary-row.total {
+      font-size: 18px;
+      font-weight: 700;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 16px;
+      }
+
+      .header {
+        padding: 32px 16px;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .stepper {
+        gap: 8px;
+      }
+
+      .step {
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>💰 SolarFlow Quotation Builder</h1>
+    <p>Create professional solar quotations with Material Design – Customers saved in database</p>
+  </div>
+
+  <div class="container">
+    <!-- Step Indicator -->
+    <div class="stepper">
+      <div class="step active" onclick="goToStep(1)">
+        <span>✓</span> Customer
+      </div>
+      <div class="step" id="step-2" onclick="goToStep(2)">
+        <span>2</span> Solar System
+      </div>
+      <div class="step" id="step-3" onclick="goToStep(3)">
+        <span>3</span> Materials
+      </div>
+      <div class="step" id="step-4" onclick="goToStep(4)">
+        <span>4</span> Pricing
+      </div>
+      <div class="step" id="step-5" onclick="goToStep(5)">
+        <span>5</span> Preview
+      </div>
+    </div>
+
+    <!-- Step 1: Customer Selection -->
+    <div class="tab-content active" id="step-1-content">
+      <div class="card">
+        <div class="card-title">
+          <div class="card-title-number">1</div>
+          <div>
+            <div>Customer</div>
+            <div style="font-size: 12px; color: var(--text-secondary); font-weight: 400;">Select an existing customer or create a new contact profile</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          ℹ️ Customers are loaded from your MongoDB database and displayed below.
+        </div>
+
+        <div class="form-group">
+          <label>Choose customer from database</label>
+          <div class="customer-list">
+            <div class="customer-option" onclick="selectCustomer('1', this)">
+              <div class="customer-name">Rajesh Singhania</div>
+              <div class="customer-info">rajesh@example.com · +91 98765 43210</div>
+            </div>
+            <div class="customer-option" onclick="selectCustomer('2', this)">
+              <div class="customer-name">Priya Sharma</div>
+              <div class="customer-info">priya@example.com · +91 98765 43211</div>
+            </div>
+            <div class="customer-option" onclick="selectCustomer('3', this)">
+              <div class="customer-name">Arjun Patel</div>
+              <div class="customer-info">arjun@example.com · +91 98765 43212</div>
+            </div>
+            <div class="customer-option" onclick="selectCustomer('4', this)">
+              <div class="customer-name">Deepa Verma</div>
+              <div class="customer-info">deepa@example.com · +91 98765 43213</div>
+            </div>
+            <div class="customer-option" onclick="selectCustomer('5', this)">
+              <div class="customer-name">Vikram Singh</div>
+              <div class="customer-info">vikram@example.com · +91 98765 43214</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="selected-customer-view" style="display: none;">
+          <div class="selected-customer">
+            <div class="customer-avatar" id="customer-avatar">RK</div>
+            <div class="customer-details">
+              <div class="customer-details-name" id="customer-details-name">Rajesh Singhania</div>
+              <div class="customer-details-info" id="customer-details-info">rajesh@example.com · +91 98765 43210</div>
+            </div>
+            <span style="font-size: 20px;">✓</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-group">
+          <label>Or create new customer</label>
+          <div class="form-row">
+            <div>
+              <label style="display: block; margin-bottom: 8px;">Full Name *</label>
+              <input type="text" placeholder="Enter customer name">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px;">Email</label>
+              <input type="email" placeholder="name@example.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label style="display: block; margin-bottom: 8px; margin-top: 8px;">Phone</label>
+              <input type="tel" placeholder="+91 98765 43210">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; margin-top: 8px;">Address</label>
+              <input type="text" placeholder="City, State">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button class="button button-secondary" disabled>← Back</button>
+        <button class="button button-primary" onclick="goToStep(2)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Solar System -->
+    <div class="tab-content" id="step-2-content">
+      <div class="card">
+        <div class="card-title">
+          <div class="card-title-number">2</div>
+          <div>
+            <div>Solar System Capacity</div>
+            <div style="font-size: 12px; color: var(--text-secondary); font-weight: 400;">Recommended capacity pre-filled from assessment</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Quick select system size</label>
+          <div class="size-presets">
+            <button class="preset-btn" onclick="selectSize(this, 3)">3 kW</button>
+            <button class="preset-btn" onclick="selectSize(this, 5)">5 kW</button>
+            <button class="preset-btn active" onclick="selectSize(this, 8)">8 kW</button>
+            <button class="preset-btn" onclick="selectSize(this, 10)">10 kW</button>
+            <button class="preset-btn" onclick="selectSize(this, 15)">15 kW</button>
+            <button class="preset-btn" onclick="selectSize(this, 20)">20 kW</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>System capacity (kW) *</label>
+          <input type="number" value="8" min="0.1" max="100000" step="0.1">
+        </div>
+
+        <div class="assessment-box">
+          <div class="assessment-title">☀️ Assessment Performance Projections</div>
+          <div class="assessment-grid">
+            <div class="assessment-item">
+              <div class="assessment-label">Annual Generation</div>
+              <div class="assessment-value">8,640 kWh</div>
+            </div>
+            <div class="assessment-item">
+              <div class="assessment-label">Electricity Offset</div>
+              <div class="assessment-value">68%</div>
+            </div>
+            <div class="assessment-item">
+              <div class="assessment-label">Panel Count</div>
+              <div class="assessment-value">16 panels</div>
+            </div>
+            <div class="assessment-item">
+              <div class="assessment-label">Annual Savings</div>
+              <div class="assessment-value">₹86,400</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button class="button button-secondary" onclick="goToStep(1)">← Back</button>
+        <button class="button button-primary" onclick="goToStep(3)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Materials -->
+    <div class="tab-content" id="step-3-content">
+      <div class="card">
+        <div class="card-title">
+          <div class="card-title-number">3</div>
+          <div>
+            <div>Bill of Materials (BOM)</div>
+            <div style="font-size: 12px; color: var(--text-secondary); font-weight: 400;">Components with current catalog pricing</div>
+          </div>
+        </div>
+
+        <table class="bom-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Category</th>
+              <th>Qty</th>
+              <th>Unit Price</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>540W Mono PERC Solar Panel</strong><br><small>SKU: SP-540W</small></td>
+              <td>Panel</td>
+              <td>16</td>
+              <td>₹13,500</td>
+              <td>₹2,16,000</td>
+            </tr>
+            <tr>
+              <td><strong>8kW Grid-Tied Inverter</strong><br><small>SKU: INV-8KW</small></td>
+              <td>Inverter</td>
+              <td>1</td>
+              <td>₹1,44,000</td>
+              <td>₹1,44,000</td>
+            </tr>
+            <tr>
+              <td><strong>HDG Mounting Structure</strong><br><small>SKU: STRUCT-GI</small></td>
+              <td>Structure</td>
+              <td>16</td>
+              <td>₹2,200</td>
+              <td>₹35,200</td>
+            </tr>
+            <tr>
+              <td><strong>Installation & Commissioning</strong><br><small>SKU: INSTALL-JOB</small></td>
+              <td>Service</td>
+              <td>1</td>
+              <td>₹42,400</td>
+              <td>₹42,400</td>
+            </tr>
+            <tr>
+              <td><strong>Transportation & Logistics</strong><br><small>SKU: TRANSPORT</small></td>
+              <td>Service</td>
+              <td>1</td>
+              <td>₹4,400</td>
+              <td>₹4,400</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="info-box" style="margin-top: 16px;">
+          ✓ Current catalog prices will be locked as immutable snapshots upon save
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button class="button button-secondary" onclick="goToStep(2)">← Back</button>
+        <button class="button button-primary" onclick="goToStep(4)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Pricing -->
+    <div class="tab-content" id="step-4-content">
+      <div class="card">
+        <div class="card-title">
+          <div class="card-title-number">4</div>
+          <div>
+            <div>Pricing & Commercial Terms</div>
+            <div style="font-size: 12px; color: var(--text-secondary); font-weight: 400;">Set quotation validity, payment schedule, and warranty terms</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Quotation validity (days)</label>
+            <input type="number" value="30" min="1" max="365">
+          </div>
+          <div class="form-group">
+            <label>Discount (₹)</label>
+            <input type="number" value="0" min="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Payment terms</label>
+          <select>
+            <option selected>20% Advance, 70% Before Dispatch, 10% On Commissioning</option>
+            <option>100% Advance Payment</option>
+            <option>30% Advance, 50% On Dispatch, 20% On Commissioning</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Warranty terms</label>
+          <select>
+            <option selected>25-Year Panel, 5-Year Inverter, 1-Year Installation</option>
+            <option>25-Year Panel, 10-Year Inverter, 5-Year O&M</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Additional notes & exclusions</label>
+          <textarea rows="3" placeholder="Add any special conditions or exclusions..."></textarea>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button class="button button-secondary" onclick="goToStep(3)">← Back</button>
+        <button class="button button-primary" onclick="goToStep(5)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 5: Preview -->
+    <div class="tab-content" id="step-5-content">
+      <div class="card">
+        <div class="card-title">
+          <div class="card-title-number">5</div>
+          <div>
+            <div>Preview & Save</div>
+            <div style="font-size: 12px; color: var(--text-secondary); font-weight: 400;">Review quotation before creating</div>
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border); border-radius: 4px; padding: 20px; background: white;">
+          <div style="text-align: center; margin-bottom: 20px;">
+            <div style="font-size: 20px; margin-bottom: 8px;">☀️ SolarFlow</div>
+            <div style="font-size: 13px; color: var(--text-secondary);">Solar Engineering Proposal</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+            <div>
+              <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Prepared For</div>
+              <div style="font-weight: 600; margin-bottom: 4px;">Rajesh Singhania</div>
+              <div style="font-size: 13px; color: var(--text-secondary);">rajesh@example.com</div>
+            </div>
+            <div>
+              <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">System Capacity</div>
+              <div style="font-weight: 600; font-size: 18px; color: var(--primary);">8 kW</div>
+            </div>
+          </div>
+
+          <div class="summary-section">
+            <div class="summary-row">
+              <span>Subtotal (5 items)</span>
+              <strong>₹4,42,000</strong>
+            </div>
+            <div class="summary-row">
+              <span>Discount</span>
+              <strong>-₹0</strong>
+            </div>
+            <div class="summary-row">
+              <span>GST (18%)</span>
+              <strong>₹79,560</strong>
+            </div>
+            <div class="summary-row total">
+              <span>Grand Total</span>
+              <strong>₹5,21,560</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box" style="margin-top: 16px;">
+          ✓ All prices will be locked as immutable snapshots in MongoDB upon save
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button class="button button-secondary" onclick="goToStep(4)">← Back</button>
+        <button class="button button-primary" onclick="alert('Quotation saved successfully!')">✓ Save Quotation</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentStep = 1;
+
+    function goToStep(step) {
+      if (step < 1 || step > 5) return;
+
+      // Hide all content
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`step-${i}-content`).classList.remove('active');
+      }
+
+      // Show current step
+      document.getElementById(`step-${step}-content`).classList.add('active');
+
+      // Update stepper
+      updateStepper(step);
+
+      currentStep = step;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateStepper(currentStep) {
+      for (let i = 1; i <= 5; i++) {
+        const step = document.getElementById(`step-${i}`);
+        if (i < currentStep) {
+          step.classList.add('completed');
+          step.classList.remove('active');
+        } else if (i === currentStep) {
+          step.classList.add('active');
+          step.classList.remove('completed');
+        } else {
+          step.classList.remove('active', 'completed');
+        }
+        step.textContent = i < currentStep ? '✓ ' : i + ' ';
+        if (i === 1) step.textContent += 'Customer';
+        else if (i === 2) step.textContent += 'Solar System';
+        else if (i === 3) step.textContent += 'Materials';
+        else if (i === 4) step.textContent += 'Pricing';
+        else if (i === 5) step.textContent += 'Preview';
+      }
+    }
+
+    function selectCustomer(id, element) {
+      const customers = {
+        '1': { name: 'Rajesh Singhania', email: 'rajesh@example.com', phone: '+91 98765 43210', initials: 'RS' },
+        '2': { name: 'Priya Sharma', email: 'priya@example.com', phone: '+91 98765 43211', initials: 'PS' },
+        '3': { name: 'Arjun Patel', email: 'arjun@example.com', phone: '+91 98765 43212', initials: 'AP' },
+        '4': { name: 'Deepa Verma', email: 'deepa@example.com', phone: '+91 98765 43213', initials: 'DV' },
+        '5': { name: 'Vikram Singh', email: 'vikram@example.com', phone: '+91 98765 43214', initials: 'VS' }
+      };
+
+      const customer = customers[id];
+
+      // Update selected state
+      document.querySelectorAll('.customer-option').forEach(opt => opt.classList.remove('selected'));
+      element.classList.add('selected');
+
+      // Show selected customer card
+      document.getElementById('selected-customer-view').style.display = 'block';
+      document.getElementById('customer-avatar').textContent = customer.initials;
+      document.getElementById('customer-details-name').textContent = customer.name;
+      document.getElementById('customer-details-info').textContent = `${customer.email} · ${customer.phone}`;
+    }
+
+    function selectSize(element, size) {
+      document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
+      element.classList.add('active');
+      element.closest('.form-group').querySelector('input[type="number"]').value = size;
+    }
+  </script>
+</body>
+</html>

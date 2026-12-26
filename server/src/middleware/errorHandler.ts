@@ -1,0 +1,4 @@
+import type { ErrorRequestHandler, RequestHandler } from 'express';
+import { ZodError } from 'zod';
+export const notFound: RequestHandler = (req, res) => { res.status(404).json({ message: `Route ${req.method} ${req.path} was not found.` }); };
+export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => { if (error instanceof ZodError) { res.status(400).json({ message: 'Please check the information you entered.', errors: error.issues.map(issue => ({ field: issue.path.join('.'), message: issue.message })) }); return; } if (error?.code === 11000) { res.status(409).json({ message: error.keyPattern?.invoiceNumber ? 'An invoice with this number already exists in your workspace.' : 'An account with this email already exists.' }); return; } console.error(error); const status = typeof error?.status === 'number' ? error.status : 500; res.status(status).json({ message: status >= 500 ? 'Something went wrong. Please try again.' : error.message }); };

@@ -1,0 +1,20 @@
+import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
+import { currentUser, forgotPassword, login, resetPassword, scheduleDemo } from '../controllers/authController.js';
+import { inviteMember, listMembers, updateCompanySubscription } from '../controllers/memberController.js';
+import { authenticate } from '../middleware/authenticate.js';
+import { requireSuperadmin } from '../middleware/requireSuperadmin.js';
+const router = Router();
+const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 12, standardHeaders: 'draft-8', legacyHeaders: false, message: { message: 'Too many attempts. Please wait a few minutes and try again.' } });
+router.post('/register', (_req, res) => {
+  res.status(403).json({ message: 'Public registration is disabled. Access is by invitation only.' });
+});
+router.post('/login', authLimiter, login);
+router.post('/demo', authLimiter, scheduleDemo);
+router.post('/forgot-password', authLimiter, forgotPassword);
+router.post('/reset-password', authLimiter, resetPassword);
+router.get('/me', authenticate, currentUser);
+router.get('/members', authenticate, listMembers);
+router.post('/members', authenticate, inviteMember);
+router.patch('/companies/:companyId/subscription', authenticate, requireSuperadmin, updateCompanySubscription);
+export default router;

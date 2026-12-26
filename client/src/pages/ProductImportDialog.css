@@ -1,0 +1,459 @@
+.products-page .product-import {
+  padding: 18px 20px 20px;
+}
+
+.product-import-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.product-import-intro > span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 11px;
+  background: #eaf4ed;
+  color: #26734b;
+}
+
+.product-import-intro strong {
+  color: #34473a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.product-import-intro p {
+  margin: 4px 0 0;
+  color: #829087;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.product-import-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.product-import-template {
+  min-height: 31px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 1px solid #dce8de;
+  border-radius: 8px;
+  background: #f6faf7;
+  color: #34724b;
+  font-size: 10px;
+  font-weight: 650;
+  transition: all 150ms ease;
+}
+
+.product-import-template:hover {
+  border-color: #b9d3bf;
+  background: #edf6ef;
+}
+
+.product-import-actions > span {
+  color: #929d95;
+  font-size: 9px;
+  text-align: right;
+}
+
+.product-import-file-input {
+  display: none;
+}
+
+.product-import-dropzone {
+  width: 100%;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 13px;
+  padding: 16px;
+  border: 1px dashed #cbdacf;
+  border-radius: 12px;
+  background: linear-gradient(140deg, #fbfdfb, #f6faf7);
+  color: #4c7b59;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.product-import-dropzone:hover:not(:disabled) {
+  border-color: #82b391;
+  background: #f3f9f4;
+}
+
+.product-import-dropzone:disabled {
+  cursor: progress;
+}
+
+.product-import-dropzone strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: #405449;
+  font-size: 11px;
+  font-weight: 680;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-import-dropzone small {
+  color: #8b978f;
+  font-size: 9px;
+  text-align: center;
+}
+
+.product-import-dropzone .button {
+  min-height: 29px;
+  margin-top: 3px;
+  padding: 0 10px;
+  font-size: 10px;
+}
+
+.product-import-dropzone.has-file {
+  min-height: 104px;
+}
+
+.product-import-spinner {
+  animation: product-import-spin 900ms linear infinite;
+}
+
+.product-import-error,
+.product-import-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 11px 0 0;
+  padding: 9px 10px;
+  border: 1px solid #f0d5d1;
+  border-radius: 8px;
+  background: #fff7f6;
+  color: #a64c44;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.product-import-error svg,
+.product-import-warning svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.product-import-warning {
+  border-color: #f2e1bd;
+  background: #fffaf0;
+  color: #8b6b2c;
+}
+
+.product-import-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 13px;
+  padding: 11px;
+  border: 1px solid #e9eeea;
+  border-radius: 10px;
+  background: #fafcfa;
+}
+
+.product-import-mode > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.product-import-mode strong {
+  color: #506056;
+  font-size: 10px;
+  font-weight: 680;
+}
+
+.product-import-mode small {
+  color: #909b94;
+  font-size: 9px;
+}
+
+.product-import-mode-options {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #edf1ee;
+}
+
+.product-import-mode-options button {
+  min-height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #748178;
+  font-size: 9px;
+  font-weight: 620;
+}
+
+.product-import-mode-options button.active {
+  background: #fff;
+  color: #216841;
+  box-shadow: 0 1px 4px rgba(31, 60, 40, 0.1);
+}
+
+.product-import-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.product-import-counts button {
+  min-height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid #edf0ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #859188;
+  transition: all 150ms ease;
+}
+
+.product-import-counts button:hover,
+.product-import-counts button.active {
+  border-color: #bed8c4;
+  background: #f4f9f5;
+  color: #34754d;
+}
+
+.product-import-counts b {
+  color: #405447;
+  font-size: 15px;
+  font-weight: 730;
+}
+
+.product-import-counts span {
+  font-size: 9px;
+}
+
+.product-import-preview-wrap {
+  max-height: 260px;
+  overflow: auto;
+  margin-top: 10px;
+  border: 1px solid #e9eeea;
+  border-radius: 9px;
+}
+
+.product-import-preview {
+  width: 100%;
+  min-width: 550px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.product-import-preview th {
+  position: sticky;
+  top: 0;
+  height: 33px;
+  padding: 0 9px;
+  background: #f6f9f6;
+  color: #89958c;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.product-import-preview td {
+  max-width: 180px;
+  padding: 8px 9px;
+  border-top: 1px solid #eff2ef;
+  color: #69776e;
+  font-size: 9px;
+  vertical-align: top;
+}
+
+.product-import-preview td:first-child {
+  min-width: 170px;
+}
+
+.product-import-preview td > strong {
+  display: block;
+  overflow: hidden;
+  color: #435349;
+  font-size: 9px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+}
+
+.product-import-preview td > small {
+  display: block;
+  margin-top: 4px;
+  color: #9aa49c;
+  font-size: 8px;
+}
+
+.product-import-preview td > small span {
+  display: block;
+  max-width: 230px;
+  margin-top: 3px;
+  color: #b04f46;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.product-import-status {
+  display: inline-flex;
+  padding: 4px 7px;
+  border-radius: 99px;
+  background: #eef2ef;
+  color: #6b7970;
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.product-import-status-new {
+  background: #eaf5ed;
+  color: #34764c;
+}
+
+.product-import-status-existing {
+  background: #eff3fa;
+  color: #55729a;
+}
+
+.product-import-status-invalid {
+  background: #fff0ee;
+  color: #b34940;
+}
+
+.product-import-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #edf1ee;
+}
+
+.product-import-footer .button {
+  min-height: 35px;
+  font-size: 10px;
+}
+
+.product-import-footer .button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.product-import-report {
+  padding: 3px 0 0;
+  text-align: center;
+}
+
+.product-import-report-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  border-radius: 15px;
+  background: #eaf5ed;
+  color: #34764c;
+}
+
+.product-import-report h3 {
+  margin: 12px 0 5px;
+  color: #34473a;
+  font-size: 15px;
+}
+
+.product-import-report > p {
+  max-width: 390px;
+  margin: 0 auto;
+  color: #829087;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.product-import-report-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.product-import-report-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 6px;
+  border: 1px solid #ebefec;
+  border-radius: 9px;
+  background: #fbfcfb;
+}
+
+.product-import-report-stats b {
+  color: #2f6e47;
+  font-size: 18px;
+}
+
+.product-import-report-stats span {
+  color: #829087;
+  font-size: 9px;
+}
+
+.product-import-report-download {
+  margin-top: 14px;
+}
+
+.product-import-report .product-import-footer {
+  margin-top: 15px;
+}
+
+@keyframes product-import-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .products-page .product-import {
+    padding: 15px;
+  }
+
+  .product-import-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .product-import-actions > span {
+    text-align: left;
+  }
+
+  .product-import-mode {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .product-import-mode-options button {
+    flex: 1;
+    padding: 0 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-import-spinner {
+    animation-duration: 2s;
+  }
+}

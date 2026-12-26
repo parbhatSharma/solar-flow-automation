@@ -1,0 +1,96 @@
+.brand-logo-image {
+  display: block;
+  height: 40px;
+  object-fit: contain;
+  width: 148px;
+}
+
+.auth-brand img {
+  background: #fff;
+  border-radius: 3px;
+  display: block;
+  height: auto;
+  max-width: 185px;
+  width: 100%;
+}
+
+.auth-mobile-brand img {
+  background: #fff;
+  border-radius: 3px;
+  display: block;
+  height: auto;
+  max-width: 165px;
+  width: 100%;
+}
+
+.bhaskron-wordmark-image {
+  background: #fff;
+  border-radius: 2px;
+  display: block;
+  height: 38px;
+  object-fit: contain;
+  width: 145px;
+}
+
+.bhaskron-wordmark-image-light {
+  height: 40px;
+  width: 150px;
+}
+
+.demo-sidebar .bhaskron-wordmark-image,
+.catalog-mini-sidebar .bhaskron-wordmark-image {
+  height: 22px;
+  margin: 1px 0 20px 5px;
+  width: 82px;
+}
+
+.catalog-mini-sidebar .bhaskron-wordmark-image {
+  margin-left: 1px;
+  width: 74px;
+}
+
+.demo-topbar-logo {
+  background: #fff;
+  border-radius: 2px;
+  display: block;
+  height: 18px;
+  object-fit: contain;
+  width: 70px;
+}
+
+.auth-brand {
+  align-items: center;
+  display: inline-flex;
+  max-width: 185px;
+  overflow: hidden;
+}
+
+.auth-mobile-brand {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.brand-row .brand-lockup {
+  align-items: center;
+  display: flex;
+}
+
+.quotation-preview-brand-image {
+  background: #fff;
+  border-radius: 2px;
+  display: block;
+  flex: 0 0 118px;
+  height: 34px;
+  object-fit: contain;
+  width: 118px;
+}
+
+@media (max-width: 720px) {
+  .brand-logo-image {
+    height: 35px;
+    width: 130px;
+  }
+}
